@@ -1,0 +1,73 @@
+{
+  "thong_bao": [
+    {
+      "hien": true,
+      "loai": "info",
+      "noi_dung": "Đặt sân online cần thanh toán trước 10% tổng tiền bằng mã QR."
+    },
+    {
+      "hien": true,
+      "loai": "warn",
+      "noi_dung": "Hủy đặt sân hoặc đến trễ 15 phút sẽ bị hủy sân và không hoàn cọc."
+    },
+    {
+      "hien": true,
+      "loai": "warn",
+      "noi_dung": "Quán nghỉ lễ ngày 30/4 . Đặt sân online vẫn nhận bình thường."
+    },
+    {
+      "hien": true,
+      "loai": "bad",
+      "noi_dung": "Hệ thống thanh toán đang bảo trì, vui lòng quay lại sau hoặc đặt trực tiếp tại quầy."
+    }
+  ],
+
+  "video_noi_bat": [
+    {
+      "tieu_de": "Luật chơi cầu lông",
+      "file": "video/luat-cau-long.mp4"
+    },
+    {
+      "tieu_de": "Luật chơi pickleball",
+      "file": "video/luat-pickleball.mp4"
+    }
+  ],
+
+  "video": [
+    {
+      "tieu_de": "HƯỚNG DẪN “TỪ A ĐẾN Z” CÁC KỸ THUẬT VE CẦU LÔNG",
+      "url": "https://www.youtube.com/watch?v=C5zYIYgi2hc",
+      "mon": "cau-long"
+    },
+    {
+      "tieu_de": "Bỏ Túi  các Luật Cầu Lông Cơ Bản mà Lông Thủ nên biết ???",
+      "url": "https://www.youtube.com/watch?v=9Hb9BclwpJs",
+      "mon": "cau-long"
+    },
+    {
+      "tieu_de": "Bí Kíp Đỡ Smash Cực Đỉnh | Cách Khắc Chế Đối Thủ Đập Mạnh Trong Cầu Lông",
+      "url": "https://www.youtube.com/watch?v=03mDI6XAv0o",
+      "mon": "cau-long"
+    },
+    {
+      "tieu_de": "LÀM SAO để ĐÁNH CẦU LÔNG MẠNH HƠN??? | CÁCH SỬ DỤNG CÁC NGÓN TAY HIỆU QUẢ trong CẦU LÔNG!!!",
+      "url": "https://www.youtube.com/watch?v=bEAkwx3Ym7k&t=24s",
+      "mon": "cau-long"
+    },
+    {
+      "tieu_de": "Hướng Dẫn Kỹ Thuật Drive Backhand 2 Tay Cơ Bản Trong Pickleball| VNTA Pickleball",
+      "url": "https://www.youtube.com/watch?v=zgOLmf1vpXU",
+      "mon": "pickleball"
+    },
+    {
+      "tieu_de": "Sai lầm khi chơi Pickleball: 5 lỗi người mới hay mắc | Lương Chí Bảo",
+      "url": "https://www.youtube.com/watch?v=GcBZTA0zR6Q",
+      "mon": "pickleball"
+    },
+    {
+      "tieu_de": "5 Lỗi Ai Cũng Mắc Phải Của Cú FOREHAND DRIVE | Học PickleBall Chuyên Nghiệp Cùng MANHSEVEN",
+      "url": "https://www.youtube.com/watch?v=qYh5Oucg420",
+      "mon": "pickleball"
+    }
+  ]
+}

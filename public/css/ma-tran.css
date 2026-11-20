@@ -1,0 +1,346 @@
+/* ===========================================================================
+   css/ma-tran.css - LƯỚI SÂN x GIỜ, Ô SÂN TRÊN SƠ ĐỒ, THẺ TRANG CHỦ, CÁC Ô SỐ LIỆU (KPI)
+   =========================================================================== */
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 99px;
+  padding: 5px 14px;
+  cursor: pointer;
+}
+
+.chip.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  gap: 12px;
+}
+
+.grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tile {
+  --st: var(--muted);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  padding: 12px;
+  min-height: 128px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s;
+}
+
+.tile:hover {
+  border-color: var(--st);
+  transform: translateY(-2px);
+}
+
+.tile[data-state="free"] {
+  --st: var(--ok);
+}
+
+.tile[data-state="booked"] {
+  --st: var(--info);
+}
+
+.tile[data-state="playing"] {
+  --st: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.tile[data-state="maint"] {
+  --st: var(--bad);
+}
+
+.t-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.t-num {
+  font: 700 38px/0.9 var(--f-d);
+}
+
+.t-tag {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.t-tag.vip {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+
+.t-state {
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: auto;
+  color: var(--st);
+}
+
+.t-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hero {
+  background: #0a0908;
+  border: 1px solid #2a2420;
+  border-radius: 18px;
+  padding: 32px;
+  color: #f5efe8;
+}
+
+.hero h1 {
+  font-size: 44px;
+  margin: 10px 0;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero p {
+  color: #c9bfb3;
+  max-width: 560px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.kpi b {
+  display: block;
+  font: 700 30px/1.15 var(--f-d);
+  margin-top: 4px;
+}
+
+.mx-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  color: var(--muted);
+  align-items: center;
+}
+
+.lg {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  margin-right: -6px;
+  border: 1px solid transparent;
+}
+
+.lg.free {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+
+.lg.sel {
+  background: var(--accent);
+}
+
+.lg.booked {
+  background: var(--info-soft);
+  border-color: var(--info);
+}
+
+.lg.holding {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+}
+
+.lg.playing {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.lg.maint {
+  background: var(--bad-soft);
+  border-color: var(--bad);
+}
+
+.mx-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.mx {
+  border-collapse: separate;
+  border-spacing: 3px;
+  width: 100%;
+}
+
+.mx th,
+.mx td {
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+
+.mx thead th {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 8px 0;
+  font-weight: 500;
+}
+
+.mx .mx-court {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface);
+  text-align: left;
+  padding: 4px 10px;
+  min-width: 112px;
+  font-weight: 500;
+}
+
+.mx .mx-court b {
+  display: block;
+  font-size: 13px;
+}
+
+.mx-c {
+  display: block;
+  width: 100%;
+  min-width: 50px;
+  height: 40px;
+  line-height: 38px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  background: var(--surface2);
+  color: var(--muted);
+  cursor: default;
+  padding: 0 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mx-c.free {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.mx-c.free.sel {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.mx-c.booked {
+  background: var(--info-soft);
+  border-color: var(--info);
+  color: var(--info);
+}
+
+.mx-c.holding {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.mx-c.playing {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mx-c.maint {
+  background: var(--bad-soft);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.mx-c.past,
+.mx-c.na {
+  opacity: 0.45;
+}
+
+.mx-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow);
+}
+
+.grid-l {
+  stroke: var(--line);
+  stroke-dasharray: 3 3;
+}
+
+
+/* Khung điều khiển phía trên lưới (chọn ngày, lọc môn, chú thích màu) */
+.ma-tran-dieu-khien {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

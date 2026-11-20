@@ -1,0 +1,217 @@
+/* ===========================================================================
+   css/base.css - MÀU SẮC, FONT, THIẾT LẬP CƠ BẢN
+   Đổi màu chủ đạo: sửa --accent ở bảng :root (chế độ tối) và :root[data-theme="light"] (chế độ sáng).
+   =========================================================================== */
+[hidden] {
+  display: none !important;
+}
+
+:root {
+  --f-d: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --f-b: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --bg: #0d0c0b;
+  --surface: #171513;
+  --surface2: #201d1a;
+  --line: #2d2925;
+  --fg: #f5efe8;
+  --muted: #a2988d;
+  --accent: #ff7a1a;
+  --accent-fg: #1a0e03;
+  --accent-soft: rgba(255, 122, 26, 0.14);
+  --ok: #3fd08f;
+  --info: #6fa8ff;
+  --warn: #f2c04d;
+  --bad: #ff6464;
+  --ok-soft: rgba(63, 208, 143, 0.14);
+  --info-soft: rgba(111, 168, 255, 0.16);
+  --warn-soft: rgba(242, 192, 77, 0.16);
+  --bad-soft: rgba(255, 100, 100, 0.14);
+  --side-bg: #090807;
+  --side-fg: #f1ebe4;
+  --side-muted: #8f867c;
+  --side-hover: #1a1714;
+  --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f5f1ec;
+  --surface: #ffffff;
+  --surface2: #efe9e2;
+  --line: #ddd4c9;
+  --fg: #17130f;
+  --muted: #6a6157;
+  --accent: #e8590c;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(232, 89, 12, 0.12);
+  --ok: #12875a;
+  --info: #1f63c9;
+  --warn: #8a5d00;
+  --bad: #c93636;
+  --ok-soft: rgba(18, 135, 90, 0.12);
+  --info-soft: rgba(31, 99, 201, 0.12);
+  --warn-soft: rgba(154, 106, 0, 0.14);
+  --bad-soft: rgba(201, 54, 54, 0.1);
+  --side-bg: #e6e0d8;
+  --side-fg: #17130f;
+  --side-muted: #6a6157;
+  --side-hover: #d9d2c8;
+  --shadow: 0 12px 40px rgba(60, 40, 20, 0.16);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.55 var(--f-b);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.noscroll {
+  overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-d);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+h3 {
+  font-size: 20px;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.loading {
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+}
+
+button.card {
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+}
+
+button.card:hover {
+  border-color: var(--accent);
+}
+
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+.mt-10 {
+  margin-top: 10px;
+}
+
+.mt-15 {
+  margin-top: 15px;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+.sub-text {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.txt-center {
+  text-align: center;
+}
+
+.txt-err {
+  color: var(--bad);
+  font-size: 13px;
+  margin: 0;
+}
+
+.txt-ok {
+  color: var(--ok);
+}
+
+.txt-warn {
+  color: var(--warn);
+}
+
+.txt-bad {
+  color: var(--bad);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.total-price {
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+button.mx-c {
+  cursor: pointer;
+}
+
+button.mx-c.free:hover {
+  filter: brightness(1.2);
+}
+
+
+/* Xuống dòng theo ký tự \n trong chuỗi (dùng cho danh sách lịch chơi nhiều dòng) */
+.nhieu-dong {
+  white-space: pre-line;
+}

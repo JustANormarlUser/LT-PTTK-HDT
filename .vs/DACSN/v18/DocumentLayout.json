@@ -1,0 +1,269 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\programOnWindow\\DACSN\\DACSN\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\public\\du-lieu-trang-chu.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\du-lieu-trang-chu.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\khach\\thanh-toan.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\js\\khach\\thanh-toan.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\public\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\customer.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\js\\customer.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\server\\services\\payment.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:server\\services\\payment.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\staff.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\js\\staff.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\khach\\dat-san.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\js\\khach\\dat-san.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\nhan-vien\\don-dat.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\js\\nhan-vien\\don-dat.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\public\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\css\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\chung\\ma-tran.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\js\\chung\\ma-tran.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\server\\services\\booking.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:server\\services\\booking.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\core.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\js\\core.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\server\\config.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:server\\config.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\server\\tien-ich.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:server\\tien-ich.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\khach\\trang-chu.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:public\\js\\khach\\trang-chu.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 13,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "staff.js",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\staff.js",
+              "RelativeDocumentMoniker": "public\\js\\staff.js",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\staff.js",
+              "RelativeToolTip": "public\\js\\staff.js",
+              "ViewState": "AgIAAKoAAAAAAAAAAAAuwLAAAABPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-19T00:38:22.583Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "payment.js",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\server\\services\\payment.js",
+              "RelativeDocumentMoniker": "server\\services\\payment.js",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\server\\services\\payment.js",
+              "RelativeToolTip": "server\\services\\payment.js",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAQwFIAAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-19T00:24:15.416Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "thanh-toan.js",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\khach\\thanh-toan.js",
+              "RelativeDocumentMoniker": "public\\js\\khach\\thanh-toan.js",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\khach\\thanh-toan.js",
+              "RelativeToolTip": "public\\js\\khach\\thanh-toan.js",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-19T00:22:02.041Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "don-dat.js",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\nhan-vien\\don-dat.js",
+              "RelativeDocumentMoniker": "public\\js\\nhan-vien\\don-dat.js",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\nhan-vien\\don-dat.js",
+              "RelativeToolTip": "public\\js\\nhan-vien\\don-dat.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-19T00:21:43.519Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "style.css",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\public\\css\\style.css",
+              "RelativeDocumentMoniker": "public\\css\\style.css",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\public\\css\\style.css",
+              "RelativeToolTip": "public\\css\\style.css",
+              "ViewState": "AgIAAFYBAAAAAAAAAAAiwEwBAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-11-18T09:39:24.725Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "ma-tran.js",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\chung\\ma-tran.js",
+              "RelativeDocumentMoniker": "public\\js\\chung\\ma-tran.js",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\chung\\ma-tran.js",
+              "RelativeToolTip": "public\\js\\chung\\ma-tran.js",
+              "ViewState": "AgIAADoAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-18T09:31:39.002Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "dat-san.js",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\khach\\dat-san.js",
+              "RelativeDocumentMoniker": "public\\js\\khach\\dat-san.js",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\khach\\dat-san.js",
+              "RelativeToolTip": "public\\js\\khach\\dat-san.js",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAAEIAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-18T09:09:23.682Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "customer.js",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\customer.js",
+              "RelativeDocumentMoniker": "public\\js\\customer.js",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\customer.js",
+              "RelativeToolTip": "public\\js\\customer.js",
+              "ViewState": "AgIAANIAAAAAAAAAAAAuwNsAAADKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-18T08:55:04.904Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "core.js",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\core.js",
+              "RelativeDocumentMoniker": "public\\js\\core.js",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\core.js",
+              "RelativeToolTip": "public\\js\\core.js",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAAAH8AAABZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-18T08:54:57.442Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "trang-chu.js",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\khach\\trang-chu.js",
+              "RelativeDocumentMoniker": "public\\js\\khach\\trang-chu.js",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\public\\js\\khach\\trang-chu.js",
+              "RelativeToolTip": "public\\js\\khach\\trang-chu.js",
+              "ViewState": "AgIAAO0AAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-18T08:49:16.061Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "tien-ich.js",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\server\\tien-ich.js",
+              "RelativeDocumentMoniker": "server\\tien-ich.js",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\server\\tien-ich.js",
+              "RelativeToolTip": "server\\tien-ich.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-18T08:45:24.932Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "booking.js",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\server\\services\\booking.js",
+              "RelativeDocumentMoniker": "server\\services\\booking.js",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\server\\services\\booking.js",
+              "RelativeToolTip": "server\\services\\booking.js",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAQwC0BAABNAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-18T08:37:41.322Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "config.js",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\server\\config.js",
+              "RelativeDocumentMoniker": "server\\config.js",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\server\\config.js",
+              "RelativeToolTip": "server\\config.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-18T08:28:57.225Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "du-lieu-trang-chu.json",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\public\\du-lieu-trang-chu.json",
+              "RelativeDocumentMoniker": "public\\du-lieu-trang-chu.json",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\public\\du-lieu-trang-chu.json",
+              "RelativeToolTip": "public\\du-lieu-trang-chu.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABTAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-18T08:27:56.983Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "index.html",
+              "DocumentMoniker": "D:\\programOnWindow\\DACSN\\DACSN\\public\\index.html",
+              "RelativeDocumentMoniker": "public\\index.html",
+              "ToolTip": "D:\\programOnWindow\\DACSN\\DACSN\\public\\index.html",
+              "RelativeToolTip": "public\\index.html",
+              "ViewState": "AgIAADoBAAAAAAAAAAAjwGUBAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-11-18T08:24:46.465Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<!--
+  index.html - TRANG DÀNH CHO KHÁCH HÀNG (không cần đăng nhập)
+  Gồm 3 trang con (section): Trang chủ, Đặt sân, Tra cứu đơn.
+  Các hộp thoại (thẻ dialog) nằm ở cuối file. JS tương ứng nằm trong js/khach/.
+  Nhân viên và quản lý đăng nhập ở đây rồi được chuyển sang nhan-vien.html / quan-ly.html.
+-->
+<html lang="vi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NamPhucKhai - Đặt sân cầu lông &amp; pickleball</title>
+    <meta name="description" content="Đặt sân cầu lông và pickleball online, thanh toán QR, nhận vé điện tử ngay.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/ma-tran.css">
+    <link rel="stylesheet" href="css/trang-chu.css">
+</head>
+<body>
+    <div class="app khong-in">
+
+        <!-- ========== THANH BÊN: MENU ========== -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">NPK</div>
+                <div>
+                    <b id="ten-quan">NamPhucKhai</b>
+                    <div class="side-muted">Cầu lông &amp; Pickleball</div>
+                </div>
+            </div>
+            <nav id="menu" aria-label="Điều hướng chính">
+                <button class="nav" data-hanh-dong="chuyen-trang" data-trang="gioi-thieu">Trang chủ</button>
+                <button class="nav" data-hanh-dong="chuyen-trang" data-trang="dat-san">Đặt sân</button>
+                <button class="nav" data-hanh-dong="chuyen-trang" data-trang="tra-cuu">Tra cứu đơn</button>
+            </nav>
+            <div class="side-foot">
+                <p class="sub-text">Bạn là nhân viên hoặc quản lý?</p>
+                <button class="btn primary block" data-hanh-dong="mo-dang-nhap">Đăng nhập</button>
+            </div>
+        </aside>
+        <div class="scrim" data-hanh-dong="mo-menu"></div>
+
+        <div class="main">
+            <header class="topbar">
+                <button class="icon-btn menu-btn" data-hanh-dong="mo-menu" aria-label="Mở menu">☰</button>
+                <h2 id="tieu-de-trang">Trang chủ</h2>
+                <button class="icon-btn" data-hanh-dong="doi-giao-dien" aria-label="Đổi giao diện sáng / tối">◐</button>
+            </header>
+
+            <main class="content">
+
+                <!-- ========== TRANG: TRANG CHỦ ========== -->
+                <section class="trang" id="trang-gioi-thieu" hidden>
+                    <div class="wrap">
+                        <!-- Thông báo (sân bảo trì, tin của quán): do JS điền, ẩn khi không có gì -->
+
+
+                        <div class="hero hero-san">
+                            <div>
+                                <span class="eyebrow">Sân cầu lông &amp; Pickleball</span>
+                                <h1>Chất lượng – <em>Hiện đại</em> – Tiện nghi</h1>
+                                <p>Chọn sân, chọn giờ, thanh toán bằng QR và nhận vé điện tử ngay. Không cần tạo tài khoản.</p>
+                                <div class="actions mt-20">
+                                    <button class="btn primary" data-hanh-dong="chuyen-trang" data-trang="dat-san">Đặt sân ngay</button>
+                                    <button class="btn" data-hanh-dong="chuyen-trang" data-trang="tra-cuu">Tra cứu đơn của tôi</button>
+                                </div>
+                            </div>
+
+                            <!-- Mô hình sân cầu lông 3D (chỉ để trang trí). Kích thước thật: 13,4 m x 6,1 m -->
+                            <div class="san3d" aria-hidden="true">
+                                <div class="san3d-stage">
+                                    <div class="san3d-mat">
+                                        <svg viewBox="0 0 730 365" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                                            <defs>
+                                                <linearGradient id="san3d-sang" x1="0" y1="0" x2="1" y2="1">
+                                                    <stop offset="0" stop-color="#ffffff" stop-opacity="0.16" />
+                                                    <stop offset="1" stop-color="#000000" stop-opacity="0.18" />
+                                                </linearGradient>
+                                            </defs>
+                                            <rect width="730" height="365" fill="#0f3d32" />
+                                            <g transform="translate(30 30)">
+                                                <rect width="670" height="305" fill="#1d7a5f" />
+                                                <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="square">
+                                                    <rect width="670" height="305" />
+                                                    <line x1="0" y1="23" x2="670" y2="23" />
+                                                    <line x1="0" y1="282" x2="670" y2="282" />
+                                                    <line x1="236" y1="0" x2="236" y2="305" />
+                                                    <line x1="434" y1="0" x2="434" y2="305" />
+                                                    <line x1="38" y1="0" x2="38" y2="305" />
+                                                    <line x1="632" y1="0" x2="632" y2="305" />
+                                                    <line x1="0" y1="152.5" x2="236" y2="152.5" />
+                                                    <line x1="434" y1="152.5" x2="670" y2="152.5" />
+                                                </g>
+                                                <line x1="335" y1="-8" x2="335" y2="313" stroke="#000000" stroke-opacity="0.35" stroke-width="7" />
+                                            </g>
+                                            <rect width="730" height="365" fill="url(#san3d-sang)" />
+                                        </svg>
+                                        <div class="san3d-luoi"></div>
+                                    </div>
+                                    <svg class="san3d-cau" viewBox="0 0 40 60" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                                        <path d="M16 26 L4 3 L36 3 L24 26 Z" fill="#ffffff" fill-opacity="0.95" />
+                                        <path d="M20 3 V26 M12 3 L16.5 26 M28 3 L23.5 26" stroke="#c5ccd3" stroke-width="1.2" fill="none" />
+                                        <circle cx="20" cy="33" r="9" fill="#ff7a1a" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tb-khung" id="gt-thong-bao" hidden></div>
+
+                        <h2 class="sec-title">Các loại sân</h2>
+                        <div class="loai-luoi" id="gt-loai-san" data-rong="Chưa có sân nào."></div>
+
+                        <h2 class="sec-title">Cách đặt sân</h2>
+                        <ol class="buoc-luoi">
+                            <li class="card buoc">
+                                <span class="buoc-so">1</span>
+                                <b>Chọn sân và giờ</b>
+                                <p>Vào mục Đặt sân, chọn ngày rồi chạm vào các ô xanh. Có thể chọn nhiều sân, nhiều khung giờ trong một đơn.</p>
+                            </li>
+                            <li class="card buoc">
+                                <span class="buoc-so">2</span>
+                                <b>Nhập thông tin</b>
+                                <p>Điền họ tên, số điện thoại và email nhận vé. Có thể thêm thuê vợt, nước uống. Không cần tạo tài khoản.</p>
+                            </li>
+                            <li class="card buoc">
+                                <span class="buoc-so">3</span>
+                                <b>Thanh toán bằng QR</b>
+                                <p>Quét mã QR bằng app ngân hàng. Sân được giữ <span id="gt-buoc-giu">10</span> phút để bạn thanh toán, quá hạn sân sẽ được nhả.</p>
+                            </li>
+                            <li class="card buoc">
+                                <span class="buoc-so">4</span>
+                                <b>Nhận vé điện tử</b>
+                                <p>Vé có mã QR được gửi về email. Đưa vé khi đến sân để check-in. Cần xem lại đơn thì dùng mục Tra cứu đơn.</p>
+                            </li>
+                        </ol>
+
+                        <!-- Video hướng dẫn: danh sách nằm trong file du-lieu-trang-chu.json, trống thì mục này tự ẩn -->
+                        <div id="gt-khung-video" hidden>
+                            <h2 class="sec-title">Video hướng dẫn chơi</h2>
+                            <div class="vd-noi-bat" id="gt-noi-bat"></div>
+                            <h3 class="vd-de-xuat" id="gt-de-xuat-tieu-de" hidden>Video đề xuất</h3>
+                            <div class="chips vd-loc" id="gt-loc-video" hidden></div>
+                            <div class="yt-luoi" id="gt-video"></div>
+                        </div>
+
+                        <div class="grid cols-3">
+                            <div class="card">
+                                <h3>Đặt nhanh</h3>
+                                <p class="mt-10">Chọn nhiều sân, nhiều khung giờ trong cùng một đơn. Sân được giữ <b id="gt-phut-giu">10</b> phút để bạn thanh toán.</p>
+                            </div>
+                            <div class="card">
+                                <h3>Chính sách hủy</h3>
+                                <p class="mt-10" id="gt-chinh-sach"></p>
+                            </div>
+                            <div class="card">
+                                <h3>Liên hệ</h3>
+                                <p class="mt-10 nhieu-dong" id="gt-lien-he"></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== TRANG: ĐẶT SÂN (lưới sân x giờ) ========== -->
+                <section class="trang" id="trang-dat-san" hidden>
+                    <div class="wrap">
+                        <div class="card ma-tran-dieu-khien">
+                            <div class="row">
+                                <button class="btn sm" data-hanh-dong="mt-ngay-truoc" aria-label="Ngày trước">‹</button>
+                                <label class="f inline">
+                                    <span class="sr">Chọn ngày</span>
+                                    <input type="date" id="mt-ngay" data-khi-doi="mt-doi-ngay">
+                                </label>
+                                <button class="btn sm" data-hanh-dong="mt-ngay-sau" aria-label="Ngày sau">›</button>
+                                <span class="sub-text" id="mt-thu"></span>
+                                <span class="flex-1"></span>
+                                <div class="chips">
+                                    <button class="chip on" data-hanh-dong="mt-loc-mon" data-mon="">Tất cả</button>
+                                    <button class="chip" data-hanh-dong="mt-loc-mon" data-mon="BADMINTON">Cầu lông</button>
+                                    <button class="chip" data-hanh-dong="mt-loc-mon" data-mon="PICKLEBALL">Pickleball</button>
+                                </div>
+                            </div>
+                            <div class="legend">
+                                <i class="lg free"></i>Còn trống
+                                <i class="lg sel"></i>Đang chọn
+                                <i class="lg booked"></i>Đã đặt
+                                <i class="lg holding"></i>Đang giữ chỗ
+                                <i class="lg playing"></i>Đang chơi
+                            </div>
+                        </div>
+
+                        <div class="mx-wrap">
+                            <table class="mx">
+                                <thead><tr id="mt-dau"></tr></thead>
+                                <tbody id="mt-than"></tbody>
+                            </table>
+                        </div>
+                        <p class="sub-text" id="mt-huong-dan">Chạm vào các ô xanh để chọn giờ chơi. Có thể chọn nhiều sân và nhiều khung giờ.</p>
+
+                        <div class="mx-bar" id="mt-tong-ket" hidden>
+                            <div>
+                                <b id="mt-so-gio"></b> · <span id="mt-mo-ta"></span>
+                                <div class="total-price" id="mt-tam-tinh"></div>
+                            </div>
+                            <div class="actions">
+                                <button class="btn" data-hanh-dong="mt-bo-chon">Bỏ chọn</button>
+                                <button class="btn primary" data-hanh-dong="mt-tiep-tuc">Tiếp tục</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ========== TRANG: TRA CỨU ĐƠN (bằng số điện thoại hoặc email) ========== -->
+                <section class="trang" id="trang-tra-cuu" hidden>
+                    <div class="wrap narrow">
+                        <div class="card">
+                            <h3>Tra cứu lịch sử đặt sân</h3>
+                            <p class="sub-text mt-10">Nhập <b>mã khách hàng</b> (dạng KH-XXXXXXXX) có trên vé điện tử và email xác nhận. Không cần đăng nhập.</p>
+                            <form class="form-grid" data-form="tra-cuu" novalidate>
+                                <label class="f full">
+                                    <span>Mã khách hàng</span>
+                                    <input name="ma_khach" required autocomplete="off" maxlength="14" placeholder="KH-XXXXXXXX">
+                                </label>
+                                <p class="loi-form txt-err full" hidden></p>
+                                <div class="actions right full">
+                                    <button type="button" class="btn" data-hanh-dong="mo-quen-ma">Quên mã khách hàng?</button>
+                                    <button class="btn primary">Tra cứu</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="wrap">
+                        <div class="grid cols-2" id="tc-danh-sach" data-rong="Không tìm thấy đơn nào với thông tin này."></div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ====================================================================
+         CÁC MẪU DÒNG (template): JS nhân bản rồi điền dữ liệu
+         ==================================================================== -->
+    <template id="mau-thong-bao">
+        <div class="tb" role="status">
+            <span class="tb-bieu" data-truong="bieu_tuong" aria-hidden="true"></span>
+            <span data-truong="noi_dung"></span>
+        </div>
+    </template>
+
+    <template id="mau-loai-san">
+        <article class="card loai-san">
+            <div class="row">
+                <b class="loai-ten" data-truong="ten_loai"></b>
+                <span class="t-tag" data-truong="nhan_mon"></span>
+            </div>
+            <p class="loai-mo-ta" data-truong="mo_ta"></p>
+            <div class="loai-gia"><span data-truong="gia"></span> <small data-hien-neu="co_gia">/giờ</small></div>
+            <div class="loai-ds"><b data-truong="so_san"></b> · <span data-truong="danh_sach"></span></div>
+            <button class="btn primary sm" data-hanh-dong="chuyen-trang" data-trang="dat-san">Đặt sân</button>
+        </article>
+    </template>
+
+    <template id="mau-video">
+        <a class="yt" target="_blank" rel="noopener noreferrer">
+            <span class="yt-anh">
+                <img alt="" loading="lazy">
+                <span class="yt-play" aria-hidden="true"></span>
+                <span class="yt-time" data-truong="thoi_luong" data-hien-neu="thoi_luong"></span>
+            </span>
+            <span class="yt-info">
+                <b class="yt-tieu-de" data-truong="tieu_de"></b>
+                <span class="sub-text" data-truong="kenh" data-hien-neu="kenh"></span>
+            </span>
+        </a>
+    </template>
+
+    <template id="mau-the-don">
+        <button class="card the-don" data-hanh-dong="tra-cuu-xem" data-truong-id="so_don">
+            <div class="row">
+                <b class="flex-1" data-truong="so_don"></b>
+                <span data-nhan-don="trang_thai_don"></span>
+            </div>
+            <div class="sub-text nhieu-dong" data-truong="mo_ta_lich"></div>
+            <div class="row mt-10">
+                <span data-truong="tong_tien" data-dinh-dang="tien"></span>
+                <span data-nhan-thanh-toan="trang_thai_thanh_toan"></span>
+            </div>
+        </button>
+    </template>
+
+    <template id="mau-dich-vu-chon">
+        <label class="svc">
+            <span>
+                <span data-truong="ten_san_pham"></span>
+                <span class="sub-text"><span data-truong="don_gia" data-dinh-dang="tien"></span>/<span data-truong="don_vi_tinh"></span></span>
+            </span>
+            <input type="number" name="dv" min="0" value="0" data-truong-id="ma_san_pham" data-khi-doi="dat-tinh-tien" aria-label="Số lượng">
+        </label>
+    </template>
+
+    <template id="mau-dong-dich-vu-ve">
+        <div class="kv">
+            <span><span data-truong="ten_san_pham"></span> × <span data-truong="so_luong"></span></span>
+            <span data-truong="thanh_tien" data-dinh-dang="tien"></span>
+        </div>
+    </template>
+
+    <!-- ====================================================================
+         CÁC HỘP THOẠI (dialog)
+         ==================================================================== -->
+    <!-- Đăng nhập nhân viên / quản lý -->
+    <dialog id="hop-dang-nhap">
+        <h3>Đăng nhập nhân viên / quản lý</h3>
+        <p class="sub-text mt-10">Tài khoản do quản lý cấp. Khách đặt sân không cần đăng nhập.</p>
+        <form class="form-grid" data-form="dang-nhap" novalidate>
+            <label class="f full"><span>Tên đăng nhập</span><input name="ten_dang_nhap" required autocomplete="username"></label>
+            <label class="f full"><span>Mật khẩu</span><input type="password" name="mat_khau" required autocomplete="current-password"></label>
+            <p class="loi-form txt-err full" hidden></p>
+            <div class="actions right full">
+                <button type="button" class="btn" data-hanh-dong="dong-hop-thoai">Hủy</button>
+                <button class="btn primary">Đăng nhập</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Nhập thông tin khách và dịch vụ kèm theo -->
+    <dialog id="hop-thong-tin-dat" class="rong">
+        <h3>Xác nhận đặt sân</h3>
+        <div class="sumbox nhieu-dong mt-10" id="dat-mo-ta"></div>
+        <form class="form-grid" data-form="dat-san" novalidate>
+            <label class="f"><span>Họ tên *</span><input name="ten" required maxlength="100" autocomplete="name"></label>
+            <label class="f"><span>Số điện thoại *</span><input name="sdt" required inputmode="tel" maxlength="12" autocomplete="tel" placeholder="09xxxxxxxx"></label>
+            <label class="f full"><span>Email nhận vé *</span><input name="email" type="email" required autocomplete="email" placeholder="ten@email.com"></label>
+
+            <div class="full" id="dat-khung-dich-vu" hidden>
+                <b>Dịch vụ kèm theo (không bắt buộc)</b>
+                <div class="svc-list" id="dat-ds-dich-vu"></div>
+            </div>
+
+            <div class="full sumbox">
+                <div class="kv"><span>Tiền sân</span><span id="dat-tien-san"></span></div>
+                <div class="kv" id="dat-dong-dich-vu" hidden><span>Dịch vụ</span><span id="dat-tien-dich-vu"></span></div>
+                <div class="kv strong"><span>Tổng cộng</span><span class="total-price" id="dat-tong"></span></div>
+                <div class="kv txt-warn" id="dat-dong-coc" hidden><span>Cần thanh toán ngay (đặt cọc)</span><b id="dat-tien-coc"></b></div>
+            </div>
+
+            <p class="loi-form txt-err full" hidden></p>
+            <p class="sub-text full" id="dat-chinh-sach"></p>
+            <div class="actions right full">
+                <button type="button" class="btn" data-hanh-dong="dong-hop-thoai">Quay lại</button>
+                <button class="btn primary">Giữ chỗ &amp; thanh toán</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Quét mã QR để thanh toán -->
+    <dialog id="hop-thanh-toan" class="rong">
+        <h3>Thanh toán để giữ sân</h3>
+        <div class="pay-grid">
+            <div class="txt-center">
+                <img class="pay-qr" id="tt-anh-qr" alt="Mã QR thanh toán" width="240" height="240">
+                <div class="timer">Còn lại <b id="tt-dem-nguoc">--:--</b></div>
+            </div>
+            <div>
+                <div class="kv"><span>Mã đơn</span><b id="tt-so-don"></b></div>
+                <div class="sub-text nhieu-dong" id="tt-lich"></div>
+                <div class="kv strong"><span>Số tiền cần chuyển</span><span class="total-price" id="tt-so-tien"></span></div>
+                <div class="sub-text" id="tt-ghi-chu-coc" hidden></div>
+                <ol class="steps">
+                    <li>Mở app ngân hàng hoặc ví, quét mã QR.</li>
+                    <li>Giữ nguyên số tiền và nội dung chuyển khoản.</li>
+                    <li>Trang này tự chuyển sang vé khi quán nhận được tiền.</li>
+                </ol>
+                <div class="sub-text" id="tt-trang-thai" role="status">Đang chờ thanh toán…</div>
+                <a class="btn block mt-10" id="tt-lien-ket" target="_blank" rel="noopener noreferrer" hidden>Mở trang thanh toán</a>
+                <button class="btn block mt-10" id="tt-nut-gia-lap" data-hanh-dong="tt-gia-lap" hidden>Giả lập: khách đã chuyển khoản (chế độ demo)</button>
+                <button class="btn block mt-10 danger-o" data-hanh-dong="tt-huy">Hủy giữ chỗ</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Vé điện tử -->
+    <dialog id="hop-ve" class="rong">
+        <div class="ticket ve-in">
+            <div class="tk-head">
+                <div>
+                    <div class="sub-text">Mã đơn</div>
+                    <div class="tk-code" data-truong="so_don"></div>
+                </div>
+                <div class="tk-pills">
+                    <span data-nhan-don="trang_thai_don"></span>
+                    <span data-nhan-thanh-toan="trang_thai_thanh_toan"></span>
+                </div>
+            </div>
+            <div class="tk-qr" data-hien-neu="qr_check_in">
+                <img id="ve-qr" alt="Mã QR check-in" width="170" height="170">
+                <div class="sub-text">Đưa mã này cho nhân viên khi đến sân</div>
+            </div>
+            <div class="tk-sec">
+                <b>Lịch chơi</b>
+                <div class="nhieu-dong" data-truong="mo_ta_lich"></div>
+            </div>
+            <div class="tk-sec" data-hien-neu="co_dich_vu">
+                <b>Dịch vụ</b>
+                <div id="ve-ds-dich-vu"></div>
+            </div>
+            <div class="tk-sec">
+                <div class="kv"><span>Tổng tiền</span><span data-truong="tong_tien" data-dinh-dang="tien"></span></div>
+                <div class="kv"><span>Đã thanh toán</span><span data-truong="da_thanh_toan" data-dinh-dang="tien"></span></div>
+                <div class="kv txt-warn" data-hien-neu="hien_con_lai"><span>Còn lại thanh toán tại quầy</span><b data-truong="con_phai_thu" data-dinh-dang="tien"></b></div>
+                <div class="kv txt-warn" data-hien-neu="hoan_dang_cho"><span>Đang chờ hoàn lại</span><b data-truong="hoan_dang_cho" data-dinh-dang="tien"></b></div>
+            </div>
+            <div class="tk-sec" data-hien-neu="ma_khach">
+                <div class="kv"><span>Mã khách hàng (dùng để tra cứu đơn)</span><b data-truong="ma_khach"></b></div>
+            </div>
+            <div class="tk-sec sub-text">Khách: <span data-truong="ten_khach"></span> · <span data-truong="sdt_khach"></span> · <span data-truong="email_khach"></span></div>
+        </div>
+        <div class="actions right khong-in">
+            <button class="btn" data-hanh-dong="ve-in">In vé</button>
+            <button class="btn danger-o" data-hanh-dong="ve-huy" id="ve-nut-huy" hidden>Hủy đơn</button>
+            <button class="btn primary" data-hanh-dong="dong-hop-thoai">Đóng</button>
+        </div>
+    </dialog>
+
+    <!-- Quên mã khách hàng: gửi lại mã về email đăng ký -->
+    <dialog id="hop-quen-ma">
+        <h3>Quên mã khách hàng</h3>
+        <p class="sub-text mt-10">Nhập số điện thoại hoặc email đã dùng khi đặt sân. Mã sẽ được gửi về <b>email đăng ký</b> của bạn.</p>
+        <form class="form-grid" data-form="quen-ma" novalidate>
+            <label class="f full">
+                <span>Số điện thoại hoặc email</span>
+                <input name="lien_he" required autocomplete="off" placeholder="09xxxxxxxx hoặc ten@email.com">
+            </label>
+            <p class="loi-form txt-err full" hidden></p>
+            <p class="sub-text nhieu-dong full" id="quen-ma-ket-qua" hidden></p>
+            <div class="actions right full">
+                <button type="button" class="btn" data-hanh-dong="dong-hop-thoai">Đóng</button>
+                <button class="btn primary">Gửi mã</button>
+            </div>
+        </form>
+    </dialog>
+    <!-- Hỏi xác nhận dùng chung -->
+    <dialog id="hop-xac-nhan">
+        <h3 id="xn-tieu-de"></h3>
+        <p class="mt-10" id="xn-noi-dung"></p>
+        <div class="actions right">
+            <button class="btn" id="xn-khong"></button>
+            <button class="btn primary" id="xn-dong-y"></button>
+        </div>
+    </dialog>
+
+    <div id="thong-bao" aria-live="polite"></div>
+
+    <script src="js/chung/tien-ich.js"></script>
+    <script src="js/chung/api.js"></script>
+    <script src="js/chung/giao-dien.js"></script>
+    <script src="js/chung/dieu-huong.js"></script>
+    <script src="js/chung/ma-tran.js"></script>
+    <script src="js/khach/ve-dien-tu.js"></script>
+    <script src="js/khach/trang-chu.js"></script>
+    <script src="js/khach/dat-san.js"></script>
+    <script src="js/khach/thanh-toan.js"></script>
+    <script src="js/khach/tra-cuu.js"></script>
+    <script src="js/khach/dang-nhap.js"></script>
+    <script src="js/khach/khoi-dong.js"></script>
+</body>
+</html>

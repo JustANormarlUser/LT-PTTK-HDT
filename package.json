@@ -1,0 +1,33 @@
+{
+  "name": "mini9-court",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Hệ thống quản lý và đặt sân cầu lông / pickleball Mini9 Court (đồ án môn học)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "kiem-tra-db": "node scripts/kiem-tra-db.js",
+    "test": "node scripts/test-logic.js",
+    "test:giao-dien": "node scripts/test-giao-dien.js",
+    "test:api": "node scripts/test-api.js",
+    "test:tat-ca": "node scripts/test-logic.js && node scripts/test-api.js && node scripts/test-giao-dien.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mssql": "^10.0.2",
+    "nodemailer": "^6.9.14",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "jsdom": "^30.1.3"
+  }
+}

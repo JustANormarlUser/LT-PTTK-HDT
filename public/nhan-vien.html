@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<!--
+  nhan-vien.html - TRANG QUẦY (POS) DÀNH CHO NHÂN VIÊN (quản lý cũng dùng được)
+  Gồm 5 trang con (section): Sơ đồ sân, Đặt sân tại quầy, Đơn đặt, Bán hàng, Hoàn tiền.
+  Hộp thoại (dialog), mẫu dòng (template) và vùng in hóa đơn nằm ở cuối file.
+  JS tương ứng nằm trong js/nhan-vien/. Phải đăng nhập (server kiểm tra token mỗi yêu cầu).
+-->
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quầy - NamPhucKhai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/ma-tran.css">
+</head>
+<body>
+  <div class="app khong-in">
+
+    <!-- ========== THANH BÊN: MENU ========== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">NPK</div>
+        <div>
+          <b>NamPhucKhai</b>
+          <div class="side-muted">Màn hình quầy (POS)</div>
+        </div>
+      </div>
+      <nav id="menu" aria-label="Điều hướng chính">
+        <button class="nav" data-hanh-dong="chuyen-trang" data-trang="so-do-san">Sơ đồ sân</button>
+        <button class="nav" data-hanh-dong="chuyen-trang" data-trang="dat-tai-quay">Đặt sân tại quầy</button>
+        <button class="nav" data-hanh-dong="chuyen-trang" data-trang="don-dat">Đơn đặt</button>
+        <button class="nav" data-hanh-dong="chuyen-trang" data-trang="ban-hang">Bán hàng</button>
+        <button class="nav" data-hanh-dong="chuyen-trang" data-trang="hoan-tien">Hoàn tiền</button>
+        <a class="nav" href="quan-ly.html" data-chi-admin hidden>Về trang quản lý</a>
+      </nav>
+      <div class="side-foot">
+        <div class="me">
+          <span class="avatar">●</span>
+          <div class="flex-1">
+            <b id="ten-nguoi-dung"></b>
+            <div class="sub-text" id="vai-tro-nguoi-dung"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn sm flex-1" data-hanh-dong="mo-doi-mat-khau">Đổi mật khẩu</button>
+          <button class="btn sm flex-1" data-hanh-dong="dang-xuat">Đăng xuất</button>
+        </div>
+      </div>
+    </aside>
+    <div class="scrim" data-hanh-dong="mo-menu"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" data-hanh-dong="mo-menu" aria-label="Mở menu">☰</button>
+        <h2 id="tieu-de-trang">Sơ đồ sân</h2>
+        <button class="icon-btn" data-hanh-dong="doi-giao-dien" aria-label="Đổi giao diện sáng / tối">◐</button>
+      </header>
+
+      <main class="content">
+
+        <!-- ========== TRANG: SƠ ĐỒ SÂN ========== -->
+        <section class="trang" id="trang-so-do-san" hidden>
+          <div class="wrap">
+            <form class="card row" data-form="quet-ma" novalidate>
+              <label class="f flex-1 inline">
+                <span class="sr">Mã đơn</span>
+                <input name="ma" placeholder="Quét hoặc nhập mã đơn (VD: MN261105-01000) rồi Enter" autocomplete="off">
+              </label>
+              <button class="btn primary">Mở đơn</button>
+            </form>
+            <p class="sub-text">Bấm sân <b>trống</b> để nhận khách vãng lai. Bấm sân <b>có khách</b> để check-in, thu tiền, gia hạn hoặc trả sân.</p>
+            <div class="grid cols-4" id="sd-luoi" data-rong="Chưa có sân nào."></div>
+          </div>
+        </section>
+
+        <!-- ========== TRANG: ĐẶT SÂN TẠI QUẦY ========== -->
+        <section class="trang" id="trang-dat-tai-quay" hidden>
+          <div class="wrap">
+            <div class="card ma-tran-dieu-khien">
+              <div class="row">
+                <button class="btn sm" data-hanh-dong="mt-ngay-truoc" aria-label="Ngày trước">‹</button>
+                <label class="f inline">
+                  <span class="sr">Chọn ngày</span>
+                  <input type="date" id="mt-ngay" data-khi-doi="mt-doi-ngay">
+                </label>
+                <button class="btn sm" data-hanh-dong="mt-ngay-sau" aria-label="Ngày sau">›</button>
+                <span class="sub-text" id="mt-thu"></span>
+                <span class="flex-1"></span>
+                <div class="chips">
+                  <button class="chip on" data-hanh-dong="mt-loc-mon" data-mon="">Tất cả</button>
+                  <button class="chip" data-hanh-dong="mt-loc-mon" data-mon="BADMINTON">Cầu lông</button>
+                  <button class="chip" data-hanh-dong="mt-loc-mon" data-mon="PICKLEBALL">Pickleball</button>
+                </div>
+              </div>
+              <div class="legend">
+                <i class="lg free"></i>Còn trống
+                <i class="lg sel"></i>Đang chọn
+                <i class="lg booked"></i>Đã đặt (bấm để mở đơn)
+                <i class="lg holding"></i>Đang giữ chỗ
+                <i class="lg playing"></i>Đang chơi
+              </div>
+            </div>
+            <div class="mx-wrap">
+              <table class="mx">
+                <thead><tr id="mt-dau"></tr></thead>
+                <tbody id="mt-than"></tbody>
+              </table>
+            </div>
+            <p class="sub-text" id="mt-huong-dan">Chạm vào các ô xanh để chọn giờ chơi cho khách.</p>
+            <div class="mx-bar" id="mt-tong-ket" hidden>
+              <div>
+                <b id="mt-so-gio"></b> · <span id="mt-mo-ta"></span>
+                <div class="total-price" id="mt-tam-tinh"></div>
+              </div>
+              <div class="actions">
+                <button class="btn" data-hanh-dong="mt-bo-chon">Bỏ chọn</button>
+                <button class="btn primary" data-hanh-dong="mt-tiep-tuc">Tiếp tục</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== TRANG: ĐƠN ĐẶT ========== -->
+        <section class="trang" id="trang-don-dat" hidden>
+          <div class="wrap">
+            <div class="card row">
+              <label class="f flex-1 inline">
+                <span class="sr">Tìm đơn</span>
+                <input id="don-tim" placeholder="Tìm mã đơn, tên, số điện thoại" data-khi-go="don-loc">
+              </label>
+              <select id="don-trang-thai" data-khi-doi="don-loc" aria-label="Lọc theo trạng thái">
+                <option value="">Mọi trạng thái</option>
+                <option value="HOLDING">Đang giữ chỗ</option>
+                <option value="CONFIRMED">Đã xác nhận</option>
+                <option value="CHECKED_IN">Đang chơi</option>
+                <option value="COMPLETED">Hoàn thành</option>
+                <option value="CANCELLED">Đã hủy</option>
+                <option value="EXPIRED">Hết hạn</option>
+              </select>
+              <input type="date" id="don-ngay" data-khi-doi="don-loc" aria-label="Lọc theo ngày">
+              <button class="btn" data-hanh-dong="don-xoa-loc">Xóa lọc</button>
+            </div>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr><th>Mã đơn</th><th>Khách</th><th>Giờ chơi</th><th>Trạng thái</th><th>Thanh toán</th><th>Tổng tiền</th><th>Còn lại</th></tr>
+                </thead>
+                <tbody id="don-than" data-rong="Không có đơn nào."></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== TRANG: BÁN HÀNG LẺ ========== -->
+        <section class="trang" id="trang-ban-hang" hidden>
+          <div class="wrap">
+            <div class="sell-grid">
+              <div>
+                <h3 class="sec-title">Sản phẩm</h3>
+                <div class="grid cols-3" id="bh-san-pham" data-rong="Chưa có sản phẩm để bán."></div>
+              </div>
+              <div class="card">
+                <h3>Giỏ hàng</h3>
+                <div id="bh-gio" data-rong="Chọn sản phẩm bên trái để thêm vào giỏ."></div>
+                <div class="kv strong mt-10"><span>Tổng cộng</span><span class="total-price" id="bh-tong">0đ</span></div>
+                <div class="form-list">
+                  <input id="bh-ten-khach" placeholder="Tên khách (không bắt buộc)" maxlength="100">
+                  <select id="bh-phuong-thuc" data-khi-doi="bh-tinh-tien-thoi" aria-label="Hình thức thanh toán">
+                    <option value="CASH">Tiền mặt</option>
+                    <option value="TRANSFER">Chuyển khoản (đã nhận được tiền)</option>
+                  </select>
+                  <input id="bh-khach-dua" type="number" min="0" placeholder="Tiền khách đưa" data-khi-go="bh-tinh-tien-thoi">
+                  <b class="txt-ok" id="bh-tien-thoi"></b>
+                  <button class="btn primary block" data-hanh-dong="bh-thanh-toan">Thanh toán &amp; in hóa đơn</button>
+                  <button class="btn block" data-hanh-dong="bh-xoa-gio">Xóa giỏ</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== TRANG: HOÀN TIỀN ========== -->
+        <section class="trang" id="trang-hoan-tien" hidden>
+          <div class="wrap">
+            <div class="chips">
+              <button class="chip on" data-hanh-dong="ht-loc" data-trang-thai="PENDING">Chờ hoàn</button>
+              <button class="chip" data-hanh-dong="ht-loc" data-trang-thai="DONE">Đã hoàn</button>
+            </div>
+            <p class="sub-text">Khi hủy đơn đã thanh toán, hệ thống tạo một dòng "chờ hoàn". Hãy chuyển khoản hoặc đưa tiền mặt lại cho khách rồi bấm <b>Đã hoàn tiền</b>.</p>
+            <div class="tbl">
+              <table>
+                <thead>
+                  <tr><th>Đơn</th><th>Khách</th><th>Số tiền</th><th>Hình thức</th><th>Lý do</th><th>Trạng thái</th><th></th></tr>
+                </thead>
+                <tbody id="ht-than" data-rong="Không có yêu cầu hoàn tiền nào."></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       CÁC MẪU DÒNG (template)
+       ==================================================================== -->
+  <template id="mau-o-so-do">
+    <button class="tile" data-hanh-dong="sd-chon-san">
+      <div class="t-top">
+        <span class="t-num" data-truong="so"></span>
+        <span class="t-tag" data-truong="nhan_loai"></span>
+      </div>
+      <span class="t-state" data-truong="nhan_trang_thai"></span>
+      <span class="t-sub" data-truong="mo_ta_phu"></span>
+    </button>
+  </template>
+
+  <template id="mau-dong-don">
+    <tr class="clickable" data-hanh-dong="don-mo" data-truong-id="ma_don">
+      <td>
+        <b data-truong="so_don"></b>
+        <div class="sub-text" data-truong="nhan_kenh"></div>
+      </td>
+      <td>
+        <span data-truong="ten_khach"></span>
+        <div class="sub-text" data-truong="sdt_khach"></div>
+      </td>
+      <td data-truong="gio_choi"></td>
+      <td><span data-nhan-don="trang_thai_don"></span></td>
+      <td><span data-nhan-thanh-toan="trang_thai_thanh_toan"></span></td>
+      <td data-truong="tong_tien" data-dinh-dang="tien"></td>
+      <td data-truong="con_phai_thu" data-dinh-dang="tien"></td>
+    </tr>
+  </template>
+
+  <template id="mau-dong-lich">
+    <div class="kv">
+      <span data-truong="mo_ta"></span>
+      <span data-truong="thanh_tien" data-dinh-dang="tien"></span>
+    </div>
+  </template>
+
+  <template id="mau-dong-dich-vu">
+    <tr>
+      <td>
+        <span data-truong="ten_san_pham"></span>
+        <span class="pill muted" data-hien-neu="la_do_thue">thuê</span>
+      </td>
+      <td data-truong="so_luong_hien_thi"></td>
+      <td data-truong="thanh_tien" data-dinh-dang="tien"></td>
+      <td class="nowrap">
+        <button class="btn sm" data-hanh-dong="ct-tra-do" data-truong-id="ma_dich_vu_don" data-hien-neu="co_the_tra">Khách trả</button>
+        <button class="btn sm danger-o" data-hanh-dong="ct-xoa-dich-vu" data-truong-id="ma_dich_vu_don" data-hien-neu="co_the_xoa" aria-label="Xóa dịch vụ">✕</button>
+      </td>
+    </tr>
+  </template>
+
+  <template id="mau-san-pham-ban">
+    <button class="card prod" data-hanh-dong="bh-them" data-truong-id="ma_san_pham">
+      <b data-truong="ten_san_pham"></b>
+      <span data-truong="don_gia" data-dinh-dang="tien"></span>
+      <span class="sub-text">còn <span data-truong="kha_dung"></span> <span data-truong="don_vi_tinh"></span></span>
+    </button>
+  </template>
+
+  <template id="mau-dong-gio">
+    <div class="cart-line">
+      <span class="flex-1">
+        <span data-truong="ten_san_pham"></span>
+        <div class="sub-text" data-truong="don_gia" data-dinh-dang="tien"></div>
+      </span>
+      <button class="btn sm" data-hanh-dong="bh-bot" data-truong-id="ma_san_pham" aria-label="Giảm">−</button>
+      <b data-truong="so_luong"></b>
+      <button class="btn sm" data-hanh-dong="bh-them" data-truong-id="ma_san_pham" aria-label="Tăng">+</button>
+      <span class="cart-sum" data-truong="thanh_tien" data-dinh-dang="tien"></span>
+    </div>
+  </template>
+
+  <template id="mau-dong-hoan-tien">
+    <tr>
+      <td><b data-truong="so_don"></b></td>
+      <td>
+        <span data-truong="ten_khach"></span>
+        <div class="sub-text" data-truong="sdt_khach"></div>
+      </td>
+      <td><b data-truong="so_tien" data-dinh-dang="tien"></b></td>
+      <td data-truong="nhan_phuong_thuc"></td>
+      <td data-truong="ly_do"></td>
+      <td data-truong="nhan_trang_thai"></td>
+      <td>
+        <button class="btn sm primary" data-hanh-dong="ht-xac-nhan" data-truong-id="ma_hoan_tien" data-hien-neu="cho_xu_ly">Đã hoàn tiền</button>
+      </td>
+    </tr>
+  </template>
+
+  <template id="mau-dong-hoa-don">
+    <div class="rc-line">
+      <span data-truong="nhan"></span>
+      <span data-truong="tien" data-dinh-dang="tien"></span>
+    </div>
+  </template>
+
+  <!-- ====================================================================
+       CÁC HỘP THOẠI (dialog)
+       ==================================================================== -->
+
+  <!-- Nhận sân cho khách vãng lai (bấm vào sân trống) -->
+  <dialog id="hop-nhan-san">
+    <h3>Nhận sân cho khách vãng lai</h3>
+    <p class="sub-text mt-10"><b id="ns-ten-san"></b> · bắt đầu từ <b id="ns-gio-bat-dau"></b> hôm nay</p>
+    <form class="form-grid" data-form="nhan-san" novalidate>
+      <input type="hidden" name="ma_san">
+      <input type="hidden" name="gio_bat_dau">
+      <label class="f"><span>Tên khách (không bắt buộc)</span><input name="ten" maxlength="100"></label>
+      <label class="f"><span>Số điện thoại (không bắt buộc)</span><input name="sdt" inputmode="tel" maxlength="12"></label>
+      <label class="f full">
+        <span>Thời lượng</span>
+        <select name="phut">
+          <option value="60">1 giờ</option>
+          <option value="90">1 giờ 30</option>
+          <option value="120">2 giờ</option>
+          <option value="180">3 giờ</option>
+        </select>
+      </label>
+      <label class="chk full"><input type="checkbox" name="check_in" checked> Bắt đầu chơi ngay (check-in)</label>
+      <p class="loi-form txt-err full" hidden></p>
+      <div class="actions right full">
+        <button type="button" class="btn" data-hanh-dong="dong-hop-thoai">Hủy</button>
+        <button class="btn primary">Nhận sân</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Tạo đơn đặt sân tại quầy (từ trang Đặt sân tại quầy) -->
+  <dialog id="hop-tao-don-quay" class="rong">
+    <h3>Tạo đơn đặt sân tại quầy</h3>
+    <div class="sumbox nhieu-dong mt-10" id="tq-mo-ta"></div>
+    <form class="form-grid" data-form="tao-don-quay" novalidate>
+      <label class="f"><span>Họ tên khách *</span><input name="ten" required maxlength="100"></label>
+      <label class="f"><span>Số điện thoại</span><input name="sdt" inputmode="tel" maxlength="12"></label>
+      <label class="f full"><span>Email (để gửi vé, không bắt buộc)</span><input name="email" type="email"></label>
+      <label class="f full"><span>Ghi chú</span><textarea name="ghi_chu" rows="2" maxlength="500"></textarea></label>
+      <label class="chk full" id="tq-khung-check-in"><input type="checkbox" name="check_in"> Khách đã đến, check-in ngay</label>
+      <p class="loi-form txt-err full" hidden></p>
+      <div class="actions right full">
+        <button type="button" class="btn" data-hanh-dong="dong-hop-thoai">Hủy</button>
+        <button class="btn primary">Tạo đơn</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Chi tiết đơn: nơi nhân viên làm hầu hết thao tác -->
+  <dialog id="hop-chi-tiet-don" class="rong">
+    <div class="row">
+      <h3 class="flex-1" data-truong="so_don"></h3>
+      <span data-nhan-don="trang_thai_don"></span>
+      <span data-nhan-thanh-toan="trang_thai_thanh_toan"></span>
+      <button class="btn sm" data-hanh-dong="dong-hop-thoai">Đóng</button>
+    </div>
+    <div class="sub-text mt-10" data-truong="thong_tin_khach"></div>
+
+    <div class="tk-sec" data-hien-neu="co_lich">
+      <b>Lịch chơi</b>
+      <div id="ct-ds-lich"></div>
+    </div>
+    <div class="tk-sec sub-text" data-hien-neu="co_lich_huy">Đã nhả / hủy: <span data-truong="mo_ta_lich_huy"></span></div>
+
+    <div class="tk-sec">
+      <b>Dịch vụ</b>
+      <div class="tbl">
+        <table><tbody id="ct-ds-dich-vu" data-rong="Chưa có dịch vụ"></tbody></table>
+      </div>
+      <div class="row mt-10" data-hien-neu="co_the_sua_dich_vu">
+        <select id="ct-chon-dich-vu" class="flex-1" aria-label="Chọn dịch vụ"></select>
+        <input id="ct-so-luong" type="number" min="1" max="50" value="1" class="input-qty" aria-label="Số lượng">
+        <button class="btn" data-hanh-dong="ct-them-dich-vu">Thêm</button>
+      </div>
+    </div>
+
+    <div class="tk-sec">
+      <div class="kv"><span>Tổng tiền</span><span data-truong="tong_tien" data-dinh-dang="tien"></span></div>
+      <div class="kv"><span>Đã thanh toán</span><span data-truong="da_thanh_toan" data-dinh-dang="tien"></span></div>
+      <div class="kv strong"><span>Còn phải thu</span><span class="total-price" data-truong="con_phai_thu" data-dinh-dang="tien"></span></div>
+      <div class="sub-text mt-10 nhieu-dong" data-truong="tom_tat_tien" data-hien-neu="tom_tat_tien"></div>
+    </div>
+
+    <div class="actions wrap-actions mt-15">
+      <button class="btn primary" data-hanh-dong="ct-check-in" data-hien-neu="co_the_check_in">Check-in</button>
+      <button class="btn primary" data-hanh-dong="ct-thu-tien" data-hien-neu="co_the_thu_tien">Thu tiền</button>
+      <button class="btn" data-hanh-dong="ct-gia-han" data-phut="30" data-hien-neu="co_the_gia_han">+30 phút</button>
+      <button class="btn" data-hanh-dong="ct-gia-han" data-phut="60" data-hien-neu="co_the_gia_han">+1 giờ</button>
+      <button class="btn accent" data-hanh-dong="ct-hoan-thanh" data-hien-neu="co_the_hoan_thanh">Hoàn thành &amp; trả sân</button>
+      <button class="btn" data-hanh-dong="ct-in-hoa-don">In hóa đơn</button>
+      <button class="btn danger-o" data-hanh-dong="ct-huy" data-hien-neu="co_the_huy">Hủy đơn</button>
+    </div>
+  </dialog>
+
+  <!-- Thu tiền mặt / chuyển khoản -->
+  <dialog id="hop-thu-tien">
+    <h3>Thu tiền</h3>
+    <p class="sub-text mt-10" id="thu-ghi-chu"></p>
+    <form class="form-grid" data-form="thu-tien" novalidate>
+      <label class="f full">
+        <span>Hình thức</span>
+        <select name="phuong_thuc" data-khi-doi="thu-tinh-tien-thoi">
+          <option value="CASH">Tiền mặt</option>
+          <option value="TRANSFER">Chuyển khoản (đã nhận được tiền)</option>
+        </select>
+      </label>
+      <label class="f"><span>Số tiền thu</span><input type="number" name="so_tien" min="1" required data-khi-go="thu-tinh-tien-thoi"></label>
+      <label class="f" id="thu-khung-khach-dua"><span>Tiền khách đưa</span><input type="number" name="tien_khach_dua" min="0" data-khi-go="thu-tinh-tien-thoi"></label>
+      <b class="txt-ok full" id="thu-tien-thoi"></b>
+      <p class="loi-form txt-err full" hidden></p>
+      <div class="actions right full">
+        <button type="button" class="btn" data-hanh-dong="dong-hop-thoai">Hủy</button>
+        <button class="btn primary">Xác nhận thu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Hủy đơn -->
+  <dialog id="hop-huy-don">
+    <h3>Hủy đơn</h3>
+    <p class="sub-text mt-10" id="huy-chinh-sach"></p>
+    <form class="form-grid" data-form="huy-don" novalidate>
+      <label class="f full"><span>Lý do hủy *</span><input name="ly_do" required maxlength="200"></label>
+      <p class="loi-form txt-err full" hidden></p>
+      <div class="actions right full">
+        <button type="button" class="btn" data-hanh-dong="dong-hop-thoai">Không hủy</button>
+        <button class="btn primary danger">Hủy đơn</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Đổi mật khẩu của chính mình -->
+  <dialog id="hop-doi-mat-khau">
+    <h3>Đổi mật khẩu</h3>
+    <form class="form-grid" id="doi-mat-khau-form" data-form="doi-mat-khau" novalidate>
+      <label class="f full"><span>Mật khẩu hiện tại</span><input type="password" name="mat_khau_cu" required autocomplete="current-password"></label>
+      <label class="f full"><span>Mật khẩu mới (từ 8 ký tự, có chữ và số)</span><input type="password" name="mat_khau_moi" required autocomplete="new-password"></label>
+      <label class="f full"><span>Nhập lại mật khẩu mới</span><input type="password" name="nhap_lai" required autocomplete="new-password"></label>
+      <p class="loi-form txt-err full" hidden></p>
+      <div class="actions right full">
+        <button type="button" class="btn" data-hanh-dong="dong-hop-thoai">Hủy</button>
+        <button class="btn primary">Đổi mật khẩu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Hỏi xác nhận dùng chung -->
+  <dialog id="hop-xac-nhan">
+    <h3 id="xn-tieu-de"></h3>
+    <p class="mt-10" id="xn-noi-dung"></p>
+    <div class="actions right">
+      <button class="btn" id="xn-khong"></button>
+      <button class="btn primary" id="xn-dong-y"></button>
+    </div>
+  </dialog>
+
+  <!-- Vùng in hóa đơn 80mm (chỉ hiện khi in) -->
+  <div id="vung-in" class="vung-in">
+    <div class="receipt">
+      <div class="txt-center">
+        <b class="rc-title" data-truong="ten_quan"></b>
+        <div data-truong="dia_chi"></div>
+        <div data-truong="sdt"></div>
+      </div>
+      <hr>
+      <div class="txt-center"><b>HÓA ĐƠN</b></div>
+      <div>Số HĐ: <span data-truong="so_hoa_don"></span></div>
+      <div>Mã đơn: <span data-truong="so_don"></span></div>
+      <div>Ngày in: <span data-truong="ngay_in"></span></div>
+      <div>Khách: <span data-truong="ten_khach"></span></div>
+      <hr>
+      <div id="hd-ds-dong"></div>
+      <hr>
+      <div class="rc-line"><b>TỔNG CỘNG</b><b data-truong="tong_tien" data-dinh-dang="tien"></b></div>
+      <div id="hd-ds-thanh-toan"></div>
+      <div class="rc-line" data-hien-neu="con_phai_thu"><b>Còn phải thu</b><b data-truong="con_phai_thu" data-dinh-dang="tien"></b></div>
+      <hr>
+      <div class="txt-center">Cảm ơn quý khách – Hẹn gặp lại!</div>
+    </div>
+  </div>
+
+  <div id="thong-bao" aria-live="polite"></div>
+
+  <script src="js/chung/tien-ich.js"></script>
+  <script src="js/chung/api.js"></script>
+  <script src="js/chung/giao-dien.js"></script>
+  <script src="js/chung/dieu-huong.js"></script>
+  <script src="js/chung/tai-khoan.js"></script>
+  <script src="js/chung/ma-tran.js"></script>
+  <script src="js/nhan-vien/in-hoa-don.js"></script>
+  <script src="js/nhan-vien/chi-tiet-don.js"></script>
+  <script src="js/nhan-vien/so-do-san.js"></script>
+  <script src="js/nhan-vien/dat-tai-quay.js"></script>
+  <script src="js/nhan-vien/don-dat.js"></script>
+  <script src="js/nhan-vien/ban-hang.js"></script>
+  <script src="js/nhan-vien/hoan-tien.js"></script>
+  <script src="js/nhan-vien/khoi-dong.js"></script>
+</body>
+</html>
