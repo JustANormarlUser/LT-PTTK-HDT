@@ -4,7 +4,7 @@
    =========================================================================== */
 module.exports = {
   // ---- Thông tin quán (hiện trên vé, email, hóa đơn) ----
-  TEN_QUAN: 'NamPhucKhai',
+  TEN_QUAN: 'NghiaPhucKhai',
   DIA_CHI: '123 Đường ABC, P. Phú Thọ, TP. Thủ Dầu Một, Bình Dương',
   SDT_LIEN_HE: '0987 123 456',
   EMAIL_LIEN_HE: 'caulongnpk@gmail.com',
