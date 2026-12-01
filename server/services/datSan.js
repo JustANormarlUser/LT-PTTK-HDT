@@ -75,8 +75,16 @@ function gopKhung(danhSach) {
 }
 
 // Giờ hiện tại theo đồng hồ của SQL Server (mọi mốc thời gian đều lấy từ SQL để thống nhất)
-const layGioHienTai = (gd) => layMotDong(
-  `SELECT CONVERT(VARCHAR(10), SYSDATETIME(), 23) AS ngay, CONVERT(VARCHAR(5), SYSDATETIME(), 108) AS gio`, {}, gd);
+const layGioHienTai = async (gd) => {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Ho_Chi_Minh',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).formatToParts(new Date()).map((x) => [x.type, x.value])
+  );
+  return { ngay: `${p.year}-${p.month}-${p.day}`, gio: `${p.hour}:${p.minute}` };
+};
 
 async function kiemTraKhongQuaKhu(gd, khung, kenh) {
   const bayGio = await layGioHienTai(gd);
@@ -329,7 +337,7 @@ async function taoDon(gd, thongTin) {
 
 async function chinhSachHuy(gd, maDon) {
   const r = await layMotDong(
-    `SELECT DATEDIFF(MINUTE, SYSDATETIME(), MIN(DATEADD(SECOND, DATEDIFF(SECOND, CAST('00:00:00' AS TIME(0)), gio_bat_dau), CAST(ngay_choi AS DATETIME2(0))))) AS phut
+    `SELECT DATEDIFF(MINUTE, CAST(SYSDATETIMEOFFSET() AT TIME ZONE 'SE Asia Standard Time' AS DATETIME2(0)),
      FROM dbo.ChiTietDonDat WHERE ma_don = @id AND con_hieu_luc = 1`, { id: maDon }, gd);
   const phut = r && r.phut !== null ? r.phut : 0;
   const hoan = phut >= CAU_HINH.HOAN_100_TRUOC_GIO * 60 ? 100 : CAU_HINH.HOAN_PHAN_TRAM_MUON;
@@ -392,7 +400,7 @@ async function checkIn(gd, maDon) {
   const d = await khoaDon(gd, maDon);
   if (d.tt_don !== 'CONFIRMED') throw loiXungDot('Chỉ đơn đã xác nhận mới check-in được');
   const homNay = await layMotDong(
-    `SELECT COUNT(*) AS n FROM dbo.ChiTietDonDat WHERE ma_don = @id AND con_hieu_luc = 1 AND ngay_choi = CAST(SYSDATETIME() AS DATE)`, { id: maDon }, gd);
+    `SELECT COUNT(*) AS n FROM dbo.ChiTietDonDat WHERE ma_don = @id AND con_hieu_luc = 1 AND ngay_choi = CAST(CAST(SYSDATETIMEOFFSET() AT TIME ZONE 'SE Asia Standard Time' AS DATETIME2(0)) AS DATE)`
   if (!homNay.n) throw loiXungDot('Đơn này không có lịch chơi trong hôm nay');
   await thucThi(`UPDATE dbo.DonDatSan SET trang_thai_don = 'CHECKED_IN', gio_vao_thuc_te = SYSDATETIME() WHERE ma_don = @id`, { id: maDon }, gd);
 }
