@@ -50,7 +50,7 @@ quay.get('/so-do', baoVeLoi(async (req, res) => {
     `SELECT v.ma_san, v.so_hieu_san, v.ten_san, v.mon, v.hang, v.trang_thai_hien_tai AS trang_thai, v.ma_don_hien_tai AS ma_don, v.so_don_hien_tai AS so_don,
             d.ten_khach, d.trang_thai_thanh_toan,
             (SELECT MAX(CONVERT(VARCHAR(5), ct.gio_ket_thuc, 108)) FROM dbo.ChiTietDonDat ct
-             WHERE ct.ma_don = d.ma_don AND ct.ma_san = v.ma_san AND ct.ngay_choi = CAST(SYSDATETIME() AS DATE) AND ct.con_hieu_luc = 1) AS den_luc
+             WHERE ct.ma_don = d.ma_don AND ct.ma_san = v.ma_san AND ct.ngay_choi = CAST(CAST(SYSDATETIMEOFFSET() AT TIME ZONE 'SE Asia Standard Time' AS DATETIME2(0)) AS DATE) AND ct.con_hieu_luc = 1) AS den_luc
      FROM dbo.vw_TrangThaiSanHienTai v LEFT JOIN dbo.DonDatSan d ON d.ma_don = v.ma_don_hien_tai ORDER BY v.so_hieu_san`));
 }));
 
