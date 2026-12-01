@@ -631,9 +631,9 @@ OUTER APPLY (
     SELECT TOP (1) v.ma_don, v.so_don, v.trang_thai_don
     FROM   dbo.vw_LichDatSan AS v
     WHERE  v.ma_san = s.ma_san
-      AND  v.ngay_choi    = CAST(SYSDATETIME() AS DATE)
-      AND  v.gio_bat_dau <= CAST(SYSDATETIME() AS TIME(0))
-      AND  v.gio_ket_thuc > CAST(SYSDATETIME() AS TIME(0))
+      AND  v.ngay_choi    = CAST(CAST(SYSDATETIMEOFFSET() AT TIME ZONE 'SE Asia Standard Time' AS DATETIME2(0)) AS DATE)
+      AND  v.gio_bat_dau <= CAST(CAST(SYSDATETIMEOFFSET() AT TIME ZONE 'SE Asia Standard Time' AS DATETIME2(0)) AS TIME(0))
+      AND  v.gio_ket_thuc > CAST(CAST(SYSDATETIMEOFFSET() AT TIME ZONE 'SE Asia Standard Time' AS DATETIME2(0)) AS TIME(0))
       AND  v.trang_thai_don <> 'COMPLETED'
 ) AS dang;
 GO
