@@ -400,7 +400,7 @@ async function checkIn(gd, maDon) {
   const d = await khoaDon(gd, maDon);
   if (d.tt_don !== 'CONFIRMED') throw loiXungDot('Chỉ đơn đã xác nhận mới check-in được');
   const homNay = await layMotDong(
-    `SELECT COUNT(*) AS n FROM dbo.ChiTietDonDat WHERE ma_don = @id AND con_hieu_luc = 1 AND ngay_choi = CAST(CAST(SYSDATETIMEOFFSET() AT TIME ZONE 'SE Asia Standard Time' AS DATETIME2(0)) AS DATE)`
+    `SELECT COUNT(*) AS n FROM dbo.ChiTietDonDat WHERE ma_don = @id AND con_hieu_luc = 1 AND ngay_choi = CAST(CAST(SYSDATETIMEOFFSET() AT TIME ZONE 'SE Asia Standard Time' AS DATETIME2(0)) AS DATE)`, { id: maDon }, gd);
   if (!homNay.n) throw loiXungDot('Đơn này không có lịch chơi trong hôm nay');
   await thucThi(`UPDATE dbo.DonDatSan SET trang_thai_don = 'CHECKED_IN', gio_vao_thuc_te = SYSDATETIME() WHERE ma_don = @id`, { id: maDon }, gd);
 }
