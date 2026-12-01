@@ -337,7 +337,7 @@ async function taoDon(gd, thongTin) {
 
 async function chinhSachHuy(gd, maDon) {
   const r = await layMotDong(
-    `SELECT DATEDIFF(MINUTE, CAST(SYSDATETIMEOFFSET() AT TIME ZONE 'SE Asia Standard Time' AS DATETIME2(0)),
+        `SELECT DATEDIFF(MINUTE, CAST(SYSDATETIMEOFFSET() AT TIME ZONE 'SE Asia Standard Time' AS DATETIME2(0)), MIN(DATEADD(SECOND, DATEDIFF(SECOND, CAST('00:00:00' AS TIME(0)), gio_bat_dau), CAST(ngay_choi AS DATETIME2(0))))) AS phut
      FROM dbo.ChiTietDonDat WHERE ma_don = @id AND con_hieu_luc = 1`, { id: maDon }, gd);
   const phut = r && r.phut !== null ? r.phut : 0;
   const hoan = phut >= CAU_HINH.HOAN_100_TRUOC_GIO * 60 ? 100 : CAU_HINH.HOAN_PHAN_TRAM_MUON;
